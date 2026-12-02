@@ -170,111 +170,174 @@ def consultar_espacio():
 
     pausa()
 
-# NUEVA FUNCION ######################
+
+# ===== INICIO FUNCION DE REGISTRO =====
+
 def registrar_nuevo_espacio():
+
     limpiar_pantalla()
+
     titulo("REGISTRO DE ESPACIO")
-    
+
     codigo = input("Código: ").strip()
     nombre = input("Nombre: ").strip()
     tipo = input("Tipo: ").strip()
     capacidad_texto = input("Capacidad: ").strip()
-    ubicacion = input("ubicacion (opcional): ").strip()
-    
+    ubicacion = input("Ubicación (opcional): ").strip()
+
     if codigo == "" or nombre == "" or tipo == "":
-        print("Código, nombre y tipo son obligatorios.")
-        pausa()
-        return
-    
-    try:
-        capacidad = int(capacidad_texto)
-    except ValueError:
-        print("La capacidad debe ser un númer enetero.")
-        pausa()
-        return
-    
-    if capacidad <= 0:
-        print("La capacidad debe ser mayor o igual a cero.")
-        pausa()
-        return
-    
-    if buscar_espacio_por_codigo(codigo) is not None:
-        print("Ya existe un espacio con ese código.")
-        pausa()
-        return
-    
-    registrado = registrar_espacio(
-        codigo, nombre, tipo, capacidad, ubicacion
-    )
-    
-    if registrado:
-        print("Espacio registrado correctamente.")
-    else:
-        print("No se ha podido registrar el espacio.")
-        
-    pausa()
-        
-#FIN DE LA NUEVA FUNCION ##############
-############## NUEVA FUNCION 3 ##############
-def actualizar_datos_espacio():
-    limpiar_pantalla()
-    titulo("ACTUALIZACIÓN DE ESPACIO")
-    print()
-    
-    codigo = input("Codigo del espacio a actualizar: ").strip()
-    
-    if codigo == "":
+
         print()
-        print("Debe ingresar un codigo.")
+        print("Código, nombre y tipo son obligatorios.")
+
         pausa()
+
         return
-    
+
+    try:
+
+        capacidad = int(capacidad_texto)
+
+    except ValueError:
+
+        print("La capacidad debe ser un número entero.")
+
+        pausa()
+
+        return
+
+    if capacidad <= 0:
+
+        print("La capacidad debe ser mayor que cero.")
+
+        pausa()
+
+        return
+
+    if buscar_espacio_por_codigo(codigo) is not None:
+
+        print("Ya existe un espacio con ese código.")
+
+        pausa()
+
+        return
+
+    registrado = registrar_espacio(
+        codigo,
+        nombre,
+        tipo,
+        capacidad,
+        ubicacion
+    )
+
+    if registrado:
+
+        print("Espacio registrado correctamente.")
+
+    else:
+
+        print("No se ha podido registrar el espacio.")
+
+    pausa()
+
+
+# ===== FIN FUNCION DE REGISTRO =====
+
+
+# ===== INICIO FUNCION DE ACTUALIZACIÓN =====
+
+def actualizar_datos_espacio():
+
+    limpiar_pantalla()
+
+    titulo("ACTUALIZACIÓN DE ESPACIO")
+
+    print()
+
+    codigo = input("Código del espacio a actualizar: ").strip()
+
+    if codigo == "":
+
+        print()
+        print("Debe ingresar un código.")
+
+        pausa()
+
+        return
+
     espacio = buscar_espacio_por_codigo(codigo)
-    
+
     if espacio is None:
+
         print()
         print("Espacio no encontrado.")
+
         pausa()
+
         return
-    
+
     print()
-    print("Presione ENTER para conserva el valor actual.")
+    print("Presione ENTER para conservar el valor actual.")
     print()
-    
-    nombre = input(f"Nombre [{espacio['nombre']}]: ").strip()
-    tipo = input(f"Tipo [{espacio['tipo']}]: ").strip()
+
+    nombre = input(
+        f"Nombre [{espacio['nombre']}]: "
+    ).strip()
+
+    tipo = input(
+        f"Tipo [{espacio['tipo']}]: "
+    ).strip()
+
     capacidad_texto = input(
         f"Capacidad [{espacio['capacidad']}]: "
     ).strip()
-    ubicacion_actual = espacio["Ubicacion"] or ""
-    ubicacion = input(f"Ubicación [{ubicacion_actual}]: ").strip()
-    
+
+    ubicacion_actual = espacio["ubicacion"] or ""
+
+    ubicacion = input(
+        f"Ubicación [{ubicacion_actual}]: "
+    ).strip()
+
     if nombre == "":
-        nombre = espacio["Nombre"]
-        
+
+        nombre = espacio["nombre"]
+
     if tipo == "":
-        tipo = espacio["Tipo"]
-        
+
+        tipo = espacio["tipo"]
+
     if capacidad_texto == "":
-        capacidad = espacio["Capacidad"]
+
+        capacidad = espacio["capacidad"]
+
     else:
+
         try:
+
             capacidad = int(capacidad_texto)
+
         except ValueError:
+
             print()
             print("La capacidad debe ser un número entero.")
+
             pausa()
+
             return
-        
+
     if capacidad <= 0:
+
         print()
-        print("La capacidad debe ser mayor a cero.")
+        print("La capacidad debe ser mayor que cero.")
+
         pausa()
+
         return
-    
+
     if ubicacion == "":
+
         ubicacion = ubicacion_actual
-        
+
     actualizado = actualizar_espacio(
         espacio["codigo"],
         nombre,
@@ -282,20 +345,26 @@ def actualizar_datos_espacio():
         capacidad,
         ubicacion
     )
-    
+
     print()
-    
+
     if actualizado:
+
         print("Espacio actualizado correctamente.")
+
     else:
+
         print("No se pudo actualizar el espacio.")
-        
+
     pausa()
-        
-        
-######### FIN DE LA FUNCION 3 #############
+
+
+# ===== FIN FUNCION DE ACTUALIZACIÓN =====
+
+
 # ===== INICIO SEMANA 4 =====
 # SEMANA 4: pantalla de confirmación y eliminación de un espacio.
+
 def eliminar_datos_espacio():
     """
     Busca un espacio por código y lo elimina después de confirmarlo.
@@ -353,13 +422,17 @@ def eliminar_datos_espacio():
     print()
 
     if eliminado:
+
         print("Espacio eliminado correctamente.")
 
     else:
+
         print("No se pudo eliminar el espacio.")
 
     pausa()
+
 # ===== FIN SEMANA 4 =====
+
 
 def listar_disponibles():
 
@@ -439,20 +512,21 @@ def ejecutar_sistema():
         elif opcion == "4":
 
             listar_tipos()
-    ###
+
         elif opcion == "5":
+
             registrar_nuevo_espacio()
-        
-    ###
+
         elif opcion == "6":
+
             actualizar_datos_espacio()
-    
-    ###
+
         elif opcion == "7":
+
             eliminar_datos_espacio()
-            
-            
+
         elif opcion == "8":
+
             limpiar_pantalla()
 
             titulo(TITULO_SISTEMA)
