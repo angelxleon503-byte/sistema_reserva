@@ -8,7 +8,8 @@ from espacios import (
     obtener_espacios_disponibles,
     obtener_tipos_de_espacio,
     registrar_espacio,
-    actualizar_espacio
+    actualizar_espacio,
+    eliminar_espacio
 )
 
 
@@ -60,7 +61,8 @@ def menu_principal():
     print("  4. Ver tipos de espacios")
     print("  5. Registrar espacio")
     print("  6. Actualizar espacio")
-    print("  7. Salir")
+    print("  7. Eliminar espacio")
+    print("  8. Salir")
     print()
 
     linea("-")
@@ -292,6 +294,72 @@ def actualizar_datos_espacio():
         
         
 ######### FIN DE LA FUNCION 3 #############
+# ===== INICIO SEMANA 4 =====
+# SEMANA 4: pantalla de confirmación y eliminación de un espacio.
+def eliminar_datos_espacio():
+    """
+    Busca un espacio por código y lo elimina después de confirmarlo.
+    """
+
+    limpiar_pantalla()
+
+    titulo("ELIMINACIÓN DE ESPACIO")
+
+    print()
+
+    codigo = input("Código del espacio a eliminar: ").strip()
+
+    if codigo == "":
+
+        print()
+        print("Debe ingresar un código.")
+
+        pausa()
+
+        return
+
+    espacio = buscar_espacio_por_codigo(codigo)
+
+    if espacio is None:
+
+        print()
+        print("Espacio no encontrado.")
+
+        pausa()
+
+        return
+
+    print()
+    print(f"Código : {espacio['codigo']}")
+    print(f"Nombre : {espacio['nombre']}")
+    print(f"Tipo   : {espacio['tipo']}")
+    print()
+
+    confirmacion = input(
+        "¿Confirma eliminar este espacio? (S/N): "
+    ).strip().upper()
+
+    if confirmacion != "S":
+
+        print()
+        print("Eliminación cancelada.")
+
+        pausa()
+
+        return
+
+    eliminado = eliminar_espacio(espacio["codigo"])
+
+    print()
+
+    if eliminado:
+        print("Espacio eliminado correctamente.")
+
+    else:
+        print("No se pudo eliminar el espacio.")
+
+    pausa()
+# ===== FIN SEMANA 4 =====
 
 def listar_disponibles():
 
@@ -381,6 +449,10 @@ def ejecutar_sistema():
     
     ###
         elif opcion == "7":
+            eliminar_datos_espacio()
+            
+            
+        elif opcion == "8":
             limpiar_pantalla()
 
             titulo(TITULO_SISTEMA)
